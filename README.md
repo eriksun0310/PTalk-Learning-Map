@@ -62,7 +62,7 @@ npm run start      # 跑建置好的版本
 - App 圖示（目前用單字縮寫色塊）。
 - 各款截圖（`media.screenshots` 為空，顯示佔位框）。
 - 影片：諧音五十音、KOKO 尚無錄影；多數 App 的影片還沒有標題。
-- 商店：壽司轉珠 iOS id 待補；諧音五十音（iOS 審核中）、壽司轉珠（審核中）通過後把 `released` 改 `true`。
+- 商店：諧音五十音、壽司轉珠雙平台皆已上架；新 App 審核通過後把 `released` 改 `true`。
 - 手機掃描用的 QR Code（結果頁目前是佔位框）。
 - 價格：apps.json 中標示「待確認」的定價文字。
 - 正式網域尚未設定：取得後在 Vercel 設環境變數 `NEXT_PUBLIC_SITE_URL`（canonical、sitemap、OG 都讀這個）。

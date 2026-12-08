@@ -21,11 +21,9 @@ export const stores: Record<string, StoreInfo> = {
     released: true, // Google Play 2026-11-06、App Store 2026-11 已上架
   },
   sushitower: {
-    // TODO: App Store id 待補（審核中，通過後補上並把 released 改 true）
-    iosId: "",
+    iosId: "6829225447",
     androidPackage: "com.ptalk.kaitensushi",
-    released: true, // Google Play 已上架（2026-11-06）
-    iosPending: true,
+    released: true, // Google Play 2026-11-06、App Store 已上架
   },
   sushijp: {
     iosId: "6774095306",

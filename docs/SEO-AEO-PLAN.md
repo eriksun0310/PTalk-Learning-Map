@@ -94,3 +94,22 @@
 - **評分標記**：不把商店評分寫進結構化資料。
 - **公開全部諧音句**：只放 App 內免費的あ行、か行 10 句，其餘是付費內容。
 - **重複的教學文**：商務站已有「五十音手寫」「N5 單字怎麼背」「聽力怎麼練」，主站只做不重疊的對照表、單字表、路線、比較與旅遊句。
+
+## 商店「網站」欄位（2026-12-17）
+
+商店的網站欄位指向本站的 App 介紹頁。**`public/app-ads.txt` 不能刪**：AdMob 會到商店填的網站根目錄找這個檔案。換正式網域時，新網域根目錄也要有，並一起更新商店欄位。
+
+| App | 新網址（`https://p-talk-learning-map.vercel.app` 之後） | Google Play | App Store 行銷 URL | 原本的網址 |
+| --- | --- | --- | --- | --- |
+| 諧音五十音 | `/apps/kana5min` | 已改 | 下次送新版時改 | `https://ptalkbusinessweb.vercel.app/` |
+| 壽司轉珠 | `/apps/sushitower` | 已改 | 下次送新版時改 | `https://ptalkbusinessweb.vercel.app/` |
+| 日日一字 | `/apps/hitofude` | 已改 | 下次送新版時改 | `https://ptalkbusinessweb.vercel.app/` |
+| 壽司日檢 | `/apps/sushijp` | 已改 | 下次送新版時改 | `https://jlpt5minweb.vercel.app` |
+| 忍者信鴿 | `/apps/ninja-pigeon` | 已改 | 下次送新版時改 | `https://ninbato-web.vercel.app` |
+| KOKO | `/apps/koko` | 已改 | 下次送新版時改 | `https://kokoweb-two.vercel.app/` |
+| 披薩多益 | `/apps/pizzatoeic` | 已改 | 下次送新版時改 | `https://pizzatoeicweb-pearl.vercel.app/` |
+| 公雞超人 | `/apps/rooster-hero` | 已改 | 下次送新版時改 | `https://roosterheroweb-ten.vercel.app/` |
+| Lock In | `/apps/lockin` | 審查中，通過後改 | 2.9 審查中，再下一版改 | `https://lockweb-8fd2.vercel.app/` |
+| 壽司口說 | `/apps/sushispeak` | 審查中，通過後改 | 1.0 審查中，再下一版改 | 未查 |
+
+App Store 已上架的版本會鎖住行銷 URL，只有新版本能改。支援 URL 與隱私權政策網址不要動。

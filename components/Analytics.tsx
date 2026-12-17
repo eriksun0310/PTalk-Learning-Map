@@ -3,8 +3,6 @@
 import Script from "next/script";
 import { useEffect } from "react";
 
-const GA_ID = process.env.NEXT_PUBLIC_GA_ID;
-
 declare global {
   interface Window {
     gtag?: (...args: unknown[]) => void;
@@ -12,12 +10,12 @@ declare global {
 }
 
 /**
- * GA4：有設定 NEXT_PUBLIC_GA_ID 才載入。
+ * GA4：有 gaId 才載入（由 layout 決定，只有正式站會傳）。
  * 有 data-download 的連結被點擊時送出 download_click（app_id、store、placement）。
  */
-export function Analytics() {
+export function Analytics({ gaId }: { gaId?: string }) {
   useEffect(() => {
-    if (!GA_ID) return;
+    if (!gaId) return;
     const onClick = (e: MouseEvent) => {
       const link = e.target instanceof Element ? e.target.closest<HTMLElement>("[data-download]") : null;
       if (!link) return;
@@ -30,14 +28,14 @@ export function Analytics() {
     };
     document.addEventListener("click", onClick);
     return () => document.removeEventListener("click", onClick);
-  }, []);
+  }, [gaId]);
 
-  if (!GA_ID) return null;
+  if (!gaId) return null;
   return (
     <>
-      <Script src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`} strategy="afterInteractive" />
+      <Script src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`} strategy="afterInteractive" />
       <Script id="ga4" strategy="afterInteractive">
-        {`window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config',${JSON.stringify(GA_ID)});`}
+        {`window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config',${JSON.stringify(gaId)});`}
       </Script>
     </>
   );

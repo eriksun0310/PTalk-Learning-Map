@@ -50,7 +50,7 @@
 
 1. 合併分支並部署（主站先，周邊網站後）。
 2. 買正式網域並綁到 Vercel，設定 `NEXT_PUBLIC_SITE_URL`，把 `*.vercel.app` 轉到正式網域。
-3. 建立 GA4，設定 `NEXT_PUBLIC_GA_ID`；把 `download_click` 標為重要事件。啟用前要在隱私權政策補上 Google Analytics。
+3. （2026-12-17 已完成）GA4 資源「PTalk 學習地圖」，評估 ID 在 `app/layout.tsx`，隱私權政策已補上說明。
 4. Search Console 與 Bing：設定 `GOOGLE_SITE_VERIFICATION`、`BING_SITE_VERIFICATION`，部署後提交 sitemap。
 5. App Store Connect 產生活動連結，把其中的 `pt` 值設為 `APPLE_PROVIDER_TOKEN`。
 6. App Store 行銷網址與 Google Play 網站改成 `<網域>/apps/<id>`；隱私權網址不要動。

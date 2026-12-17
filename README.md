@@ -48,7 +48,7 @@ npm run start      # 跑建置好的版本
 | 變數 | 用途 |
 | --- | --- |
 | `NEXT_PUBLIC_SITE_URL` | 正式網域（canonical、sitemap、OG、QR Code 都讀這個） |
-| `NEXT_PUBLIC_GA_ID` | GA4 評估 ID；有設才載入，並記錄 `download_click`。啟用前先在隱私權政策補上 Google Analytics |
+| `NEXT_PUBLIC_GA_ID` | 覆蓋 GA4 評估 ID。不設時正式站用 `app/layout.tsx` 裡的 ID，本機與預覽版不載入 |
 | `GOOGLE_SITE_VERIFICATION`、`BING_SITE_VERIFICATION` | Search Console、Bing 驗證碼 |
 | `APPLE_PROVIDER_TOKEN` | App Store Connect 活動連結的 `pt` 值；有設才在 App Store 連結加來源 |
 

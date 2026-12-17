@@ -86,7 +86,7 @@
     "next": [
       "sushijp"
     ],
-    "updated": "2026-11-04",
+    "updated": "2026-12-17",
     "folder": "kana5min",
     "media": {
       "video": null,
@@ -198,7 +198,7 @@
       "sushijp",
       "ninja-pigeon"
     ],
-    "updated": "2026-11-04",
+    "updated": "2026-12-17",
     "folder": "hitofudeapp",
     "media": {
       "video": null,
@@ -221,11 +221,11 @@
       "認字",
       "單字"
     ],
-    "audience": "已認得部分假名、想用遊戲方式累積 N5 基礎單字的人",
+    "audience": "已認得部分假名、想用遊戲方式累積 N5 基礎單字的人；還不認得假名的人請先用諧音五十音，要背 N4 以上單字的人請用壽司日檢",
     "features": [
       {
         "title": "假名轉珠戰鬥",
-        "desc": "在 5×5 假名盤面拖曳，拼出題目單字打倒敵人，一次拼多字有 Combo",
+        "desc": "在 5×5 假名盤面拖曳，拼出題目單字打倒敵人，一次拼多字有 Combo；第 2 區起可以斜著轉",
         "paid": false
       },
       {
@@ -274,7 +274,7 @@
     "next": [
       "sushijp"
     ],
-    "updated": "2026-11-04",
+    "updated": "2026-12-17",
     "folder": "sushitowergame",
     "media": {
       "video": null,
@@ -395,7 +395,7 @@
     "next": [
       "ninja-pigeon"
     ],
-    "updated": "2026-11-04",
+    "updated": "2026-12-17",
     "folder": "jlpt5minapp",
     "media": {
       "video": null,
@@ -494,7 +494,7 @@
     "next": [
       "sushijp"
     ],
-    "updated": "2026-11-04",
+    "updated": "2026-12-17",
     "folder": "ninja-pigeon",
     "media": {
       "video": null,
@@ -517,7 +517,7 @@
       "文法",
       "口說"
     ],
-    "audience": "想去日本旅遊或生活、已看得懂假名、要把 N5～N4 句型說出口的初學者",
+    "audience": "想去日本旅遊或生活、已看得懂假名、要把 N5～N4 句型說出口的初學者；還不會假名的人請先用諧音五十音",
     "features": [
       {
         "title": "10 章生活場景主線",
@@ -615,7 +615,7 @@
       "ninja-pigeon",
       "sushispeak"
     ],
-    "updated": "2026-11-04",
+    "updated": "2026-12-17",
     "folder": "sushiconversationapp",
     "media": {
       "video": null,
@@ -738,7 +738,7 @@
     "next": [
       "rooster-hero"
     ],
-    "updated": "2026-11-04",
+    "updated": "2026-12-17",
     "folder": "pizzatoeicapp",
     "media": {
       "video": null,
@@ -866,7 +866,7 @@
       "pizzatoeic"
     ],
     "next": [],
-    "updated": "2026-11-04",
+    "updated": "2026-12-17",
     "folder": "ninjatoeicapp",
     "media": {
       "video": null,
@@ -966,7 +966,8 @@
       "screenshots": [],
       "appStore": null,
       "googlePlay": null
-    }
+    },
+    "updated": "2026-12-17"
   },
   {
     "id": "sushispeak",
@@ -981,7 +982,7 @@
     "skills": [
       "口說"
     ],
-    "audience": "學過日文、考過 N4～N2，但一開口就卡住的人；沒有日文環境、想每天練一點口說的人；要去日本旅行、留學、工作，想先練好常用應對的人",
+    "audience": "學過日文、考過 N4～N2，但一開口就卡住的人，或沒有日文環境、想每天練一點口說的人，或要去日本旅行、留學、工作，想先練好常用應對的人",
     "features": [
       {
         "title": "看情境，直接開口",
@@ -1041,6 +1042,7 @@
       "screenshots": [],
       "appStore": null,
       "googlePlay": null
-    }
+    },
+    "updated": "2026-12-17"
   }
 ]

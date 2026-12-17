@@ -1,5 +1,7 @@
+import { appSeo } from "@/data/app-seo";
 import { androidUrl, iosUrl, isReleased } from "@/data/stores";
-import { levelLabel, type AppData } from "@/lib/apps";
+import type { AppData } from "@/lib/apps";
+import type { GuideMeta } from "@/lib/guides";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
 
 /** 支援平台的文字描述（全由 data/stores.ts 推導，和頁面按鈕一致） */
@@ -13,9 +15,14 @@ export function platformText(id: string): string {
   return "即將上架";
 }
 
-/** App 頁 meta description：名稱、語言與等級、一句話、平台 */
+/** App 頁 meta description：和頁面上看得到的第一段說明相同 */
 export function appDescription(app: AppData): string {
-  return `${app.name}是 PTalk 的學習 App（${levelLabel(app)}）：${app.tagline}。支援平台：${platformText(app.id)}。`;
+  return appSeo[app.id].answer;
+}
+
+/** App 頁搜尋標題 */
+export function appTitle(app: AppData): string {
+  return `${appSeo[app.id].title}｜PTalk`;
 }
 
 const publisher = { "@type": "Organization", name: "PTalk", url: SITE_URL };
@@ -56,7 +63,8 @@ export function appJsonLd(app: AppData) {
       {
         "@type": "MobileApplication",
         name: app.name,
-        description: app.tagline,
+        ...(appSeo[app.id].storeName ? { alternateName: appSeo[app.id].storeName } : {}),
+        description: appSeo[app.id].answer,
         url,
         image: `${SITE_URL}/icons/${app.id}.png`,
         applicationCategory: "EducationalApplication",
@@ -66,6 +74,7 @@ export function appJsonLd(app: AppData) {
         ...(released && (iosUrl(app.id) ?? androidUrl(app.id))
           ? { downloadUrl: iosUrl(app.id) ?? androidUrl(app.id) }
           : {}),
+        ...(released ? { sameAs: [iosUrl(app.id), androidUrl(app.id)].filter(Boolean) } : {}),
         ...(app.updated ? { dateModified: app.updated } : {}),
       },
       {
@@ -73,6 +82,37 @@ export function appJsonLd(app: AppData) {
         itemListElement: [
           { "@type": "ListItem", position: 1, name: SITE_NAME, item: SITE_URL },
           { "@type": "ListItem", position: 2, name: app.name, item: url },
+        ],
+      },
+    ],
+  };
+}
+
+/** 攻略頁：Article + BreadcrumbList */
+export function guideJsonLd(g: GuideMeta) {
+  const url = `${SITE_URL}/guides/${g.slug}`;
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        headline: g.title,
+        description: g.description,
+        url,
+        mainEntityOfPage: url,
+        image: `${SITE_URL}/og/guide-${g.slug}.png`,
+        inLanguage: "zh-Hant",
+        datePublished: g.published,
+        dateModified: g.updated,
+        author: publisher,
+        publisher,
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: SITE_NAME, item: SITE_URL },
+          { "@type": "ListItem", position: 2, name: "學習攻略", item: `${SITE_URL}/guides` },
+          { "@type": "ListItem", position: 3, name: g.short, item: url },
         ],
       },
     ],

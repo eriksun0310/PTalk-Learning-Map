@@ -47,3 +47,14 @@ for a in json.load(open(f"{ROOT}/data/apps.json", encoding="utf-8")):
     rng = "多益" if a["language"] == "en" else ("全階段" if not st else st[0] if len(st) == 1 else f"{st[0]}–{st[-1]}")
     make(a["name"], f"{LANG[a['language']]} {rng}", a["tagline"], f"{ROOT}/public/icons/{a['id']}.png", f"{ROOT}/public/og/{a['id']}.png")
 make("PTalk 學習地圖", "日文、多益、學習輔助", "台灣團隊開發的語言學習 App 系列，回答一個問題，找到現在該下載哪一款。", None, f"{ROOT}/public/og/default.png")
+for g in json.load(open(f"{ROOT}/data/guides.json", encoding="utf-8")):
+    im = Image.new("RGB", (W, H), "white")
+    d = ImageDraw.Draw(im)
+    d.rectangle([0, 0, 24, H], fill=SALMON)
+    d.text((90, 90), "學習攻略", font=f(34), fill=SALMON)
+    y = 160
+    for line in wrap(d, g["short"], f(84), W - 180)[:3]:
+        d.text((90, y), line, font=f(84), fill=INK); y += 108
+    d.rectangle([0, H - 90, W, H], fill=SOFT)
+    d.text((90, H - 66), "PTalk 學習地圖", font=f(34), fill=INK)
+    im.save(f"{ROOT}/public/og/guide-{g['slug']}.png", optimize=True)

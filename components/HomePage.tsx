@@ -248,7 +248,7 @@ export function HomePage() {
             <br />
             是還沒遇到<span className="font-bold text-salmon">對的方法</span>。
           </p>
-          <p className="m-0 text-[15px] text-mute">每天 5 分鐘・全部免費・不用註冊</p>
+          <p className="m-0 text-[15px] text-mute">每天 5 分鐘・免費下載・不用註冊</p>
           <a href="#level" className={`${btnPrimary} mt-2 w-full md:w-fit`}>
             找適合我的 App
             <Icon name="arrow-right" size={18} />
@@ -311,7 +311,13 @@ export function HomePage() {
               ))}
             </ul>
             {isReleased(app.id) ? (
-              <a href={`/go/${app.id}`} className={`${btnPrimary} w-full`}>
+              <a
+                href={`/go/${app.id}?from=home`}
+                data-download={app.id}
+                data-store="auto"
+                data-from="home"
+                className={`${btnPrimary} w-full`}
+              >
                 免費下載
               </a>
             ) : (

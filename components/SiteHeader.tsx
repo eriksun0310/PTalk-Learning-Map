@@ -8,6 +8,7 @@ const NAV = [
   { href: "/#level", label: "幫我選" },
   { href: "/#route", label: "學習路線" },
   { href: "/#apps", label: "全部 App" },
+  { href: "/guides", label: "學習攻略" },
 ];
 
 /** variant="back" 用在手機的 App 介紹頁：左邊顯示返回首頁箭頭 */

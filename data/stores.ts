@@ -69,16 +69,35 @@ export const stores: Record<string, StoreInfo> = {
   },
 };
 
-export function iosUrl(id: string): string | null {
-  const s = stores[id];
-  return s && s.iosId && !s.iosPending ? `https://apps.apple.com/app/id${s.iosId}` : null;
+/** 來源標記只留小寫英數與連字號，最長 30 字；不合格就當作 web */
+export function campaignOf(raw: string | null | undefined): string {
+  return raw && /^[a-z0-9-]{1,30}$/.test(raw) ? raw : "web";
 }
 
-export function androidUrl(id: string): string | null {
+/**
+ * App Store 連結。給 campaign 且有設定 APPLE_PROVIDER_TOKEN（App Store Connect 產生的 pt 值）時，
+ * 加上活動參數，下載來源會出現在 App Analytics。
+ */
+export function iosUrl(id: string, campaign?: string): string | null {
   const s = stores[id];
-  return s && s.androidPackage
-    ? `https://play.google.com/store/apps/details?id=${s.androidPackage}`
-    : null;
+  if (!s || !s.iosId || s.iosPending) return null;
+  const base = `https://apps.apple.com/app/id${s.iosId}`;
+  const pt = process.env.APPLE_PROVIDER_TOKEN;
+  return campaign && pt ? `${base}?${new URLSearchParams({ pt, ct: campaign, mt: "8" })}` : base;
+}
+
+/** Google Play 連結。給 campaign 時加上 referrer，來源會出現在 Play Console。 */
+export function androidUrl(id: string, campaign?: string): string | null {
+  const s = stores[id];
+  if (!s || !s.androidPackage) return null;
+  const base = `https://play.google.com/store/apps/details?id=${s.androidPackage}`;
+  if (!campaign) return base;
+  const referrer = new URLSearchParams({
+    utm_source: "ptalk-map",
+    utm_medium: "website",
+    utm_campaign: campaign,
+  }).toString();
+  return `${base}&referrer=${encodeURIComponent(referrer)}`;
 }
 
 export function isReleased(id: string): boolean {

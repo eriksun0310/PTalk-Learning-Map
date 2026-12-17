@@ -1,13 +1,15 @@
 import { describe, expect, it } from "vitest";
 import sitemap from "../app/sitemap";
 import { apps } from "./apps";
+import { guides } from "./guides";
 import { appDescription, appJsonLd } from "./seo";
 
 describe("SEO 資料一致性", () => {
-  it("sitemap 涵蓋首頁與每款 App", () => {
+  it("sitemap 涵蓋首頁、每款 App 與每篇攻略", () => {
     const urls = sitemap().map((e) => e.url);
-    expect(urls.length).toBe(apps.length + 1);
+    expect(urls.length).toBe(apps.length + guides.length + 2);
     for (const a of apps) expect(urls.some((u) => u.endsWith(`/apps/${a.id}`)), a.id).toBe(true);
+    for (const g of guides) expect(urls.some((u) => u.endsWith(`/guides/${g.slug}`)), g.slug).toBe(true);
   });
 
   it("公開文字不含內部備註", () => {

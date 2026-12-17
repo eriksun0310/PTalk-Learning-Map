@@ -1,4 +1,5 @@
 import { AboutBlock } from "@/components/AboutBlock";
+import { GuideList } from "@/components/GuideList";
 import { HomePage } from "@/components/HomePage";
 import { JsonLd } from "@/components/JsonLd";
 import { SiteFooter } from "@/components/SiteFooter";
@@ -9,6 +10,7 @@ export default function Home() {
     <>
       <JsonLd data={siteJsonLd()} />
       <HomePage />
+      <GuideList />
       <AboutBlock />
       <SiteFooter full />
     </>

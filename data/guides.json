@@ -1,0 +1,47 @@
+[
+  {
+    "slug": "gojuon",
+    "title": "五十音諧音記憶與易混淆字對照表（平假名＋片假名）",
+    "short": "五十音諧音與易混淆字對照表",
+    "description": "平假名、片假名 46 音對照表，附あ行、か行的台灣諧音記法，以及ぬ・め、シ・ツ 等 18 組長得像的假名怎麼分。",
+    "published": "2026-12-17",
+    "updated": "2026-12-17",
+    "apps": ["kana5min", "hitofude"]
+  },
+  {
+    "slug": "n5-vocabulary",
+    "title": "日文 N5 單字表：530 個基礎單字，依主題分類附中文",
+    "short": "N5 單字表：530 字依主題分類",
+    "description": "530 個 N5 程度的日文基礎單字，分成食物、時間、家人、動詞等 24 類，每個字附假名與中文，部分附插圖。",
+    "published": "2026-12-17",
+    "updated": "2026-12-17",
+    "apps": ["sushitower", "sushijp"]
+  },
+  {
+    "slug": "japanese-roadmap",
+    "title": "日文自學順序：從零基礎到 N3 的學習路線",
+    "short": "日文自學路線：零基礎到 N3",
+    "description": "自學日文先學什麼？五十音、N5 單字與句型、聽力、口說到 N3 的順序，以及每一站要達到什麼程度才往下走。",
+    "published": "2026-12-17",
+    "updated": "2026-12-17",
+    "apps": ["kana5min", "sushijp", "ninja-pigeon", "koko"]
+  },
+  {
+    "slug": "japanese-app-comparison",
+    "title": "日文學習 App 怎麼選？依五十音、單字、聽力、口說比較",
+    "short": "日文學習 App 怎麼選",
+    "description": "依目的比較 MARU、JLPT Plus、MOJiTest、Anki、Todaii、LingoDeer 與 PTalk 系列日文 App，包含我們自家 App 的缺點。",
+    "published": "2026-12-17",
+    "updated": "2026-12-17",
+    "apps": ["kana5min", "sushijp", "ninja-pigeon"]
+  },
+  {
+    "slug": "travel-japanese",
+    "title": "日本旅遊日文：機場、餐廳、便利商店常用 30 句",
+    "short": "日本旅遊常用 30 句",
+    "description": "去日本旅遊用得到的 30 句日文，依機場交通、餐廳、便利商店、飯店、求助分類，每句附假名與中文，也列出店員會問你的話。",
+    "published": "2026-12-17",
+    "updated": "2026-12-17",
+    "apps": ["koko", "kana5min"]
+  }
+]

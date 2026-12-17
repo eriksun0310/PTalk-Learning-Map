@@ -4,13 +4,18 @@ import { notFound } from "next/navigation";
 import { AppBadge } from "@/components/AppBadge";
 import { AppVideos } from "@/components/AppVideos";
 import { DownloadButtons } from "@/components/DownloadButtons";
+import { Faq } from "@/components/Faq";
 import { Icon } from "@/components/Icon";
 import { JsonLd } from "@/components/JsonLd";
 import { Screenshots } from "@/components/Screenshots";
+import { GuideList } from "@/components/GuideList";
+import { QrCode } from "@/components/QrCode";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
-import { appDescription, appJsonLd } from "@/lib/seo";
-import { androidUrl, iosUrl, isReleased } from "@/data/stores";
+import { appSeo } from "@/data/app-seo";
+import { guidesForApp } from "@/lib/guides";
+import { appDescription, appJsonLd, appTitle } from "@/lib/seo";
+import { androidUrl, iosUrl, isReleased, stores } from "@/data/stores";
 import {
   apps,
   getApp,
@@ -35,17 +40,20 @@ export async function generateMetadata({
   const app = getApp(id);
   if (!app) return {};
   return {
-    title: `${app.name} 介紹`,
+    title: { absolute: appTitle(app) },
     description: appDescription(app),
     alternates: { canonical: `/apps/${app.id}` },
     openGraph: {
       type: "website",
       locale: "zh_TW",
-      title: `${app.name} 介紹｜PTalk 學習地圖`,
+      title: appTitle(app),
       description: appDescription(app),
       url: `/apps/${app.id}`,
       images: [`/og/${app.id}.png`],
     },
+    ...(isReleased(app.id) && stores[app.id].iosId && !stores[app.id].iosPending
+      ? { itunes: { appId: stores[app.id].iosId } }
+      : {}),
     twitter: { card: "summary_large_image", images: [`/og/${app.id}.png`] },
   };
 }
@@ -65,6 +73,8 @@ export default async function AppPage({ params }: { params: Promise<{ id: string
   const shots = getScreenshots(app.id);
   const { fit, notFit } = splitAudience(app);
   const nexts = app.next.map(getApp).filter((a): a is AppData => !!a);
+  const { answer, faq, storeName } = appSeo[app.id];
+  const guides = guidesForApp(app.id);
   const counts = app.counts.slice(0, 3);
   const released = isReleased(app.id);
   const meta = `${langLabel(app.language)}・${stageRange(app)}`;
@@ -86,6 +96,10 @@ export default async function AppPage({ params }: { params: Promise<{ id: string
               </div>
             </div>
             <p className="m-0 text-base leading-[1.7] text-sub md:text-[21px]">{app.tagline}</p>
+            <p className="m-0 text-[15px] leading-[1.8] text-sub md:text-[17px]">{answer}</p>
+            {storeName && released && (
+              <p className="m-0 text-[13px] text-mute">商店名稱：{storeName}</p>
+            )}
           </div>
 
           <div className="py-6 md:col-start-1 md:row-span-2 md:row-start-1 md:self-center md:py-0">
@@ -118,6 +132,7 @@ export default async function AppPage({ params }: { params: Promise<{ id: string
                 </span>
               )}
             </div>
+            {released && <QrCode appId={app.id} name={app.name} />}
           </div>
         </section>
 
@@ -220,8 +235,18 @@ export default async function AppPage({ params }: { params: Promise<{ id: string
             )}
           </div>
         </section>
+        <section className="border-t border-line" aria-labelledby="faq-title">
+          <div className="mx-auto flex max-w-[1200px] flex-col gap-5 px-5 py-10 md:px-10 md:py-16">
+            <h2 id="faq-title" className="m-0 text-[22px] font-black md:text-[28px]">
+              常見問題
+            </h2>
+            <Faq items={faq} />
+          </div>
+        </section>
+
+        {guides.length > 0 && <GuideList title="相關攻略" items={guides} />}
         {app.updated && (
-          <p className="mx-auto m-0 max-w-[1200px] px-5 pb-8 text-[13px] text-mute md:px-10">
+          <p className="mx-auto m-0 max-w-[1200px] px-5 py-8 text-[13px] text-mute md:px-10">
             最後更新：<time dateTime={app.updated}>{app.updated}</time>
           </p>
         )}
@@ -230,7 +255,10 @@ export default async function AppPage({ params }: { params: Promise<{ id: string
       <div className="sticky bottom-0 border-t border-line bg-white px-5 py-3 md:hidden">
         {released ? (
           <a
-            href={`/go/${app.id}`}
+            href={`/go/${app.id}?from=app-page`}
+            data-download={app.id}
+            data-store="auto"
+            data-from="app-page"
             className="flex min-h-[52px] items-center justify-center rounded-full bg-salmon text-base font-bold text-white no-underline hover:bg-salmon-dark hover:text-white"
           >
             免費下載{app.name}

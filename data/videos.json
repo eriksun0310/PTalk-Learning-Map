@@ -160,5 +160,19 @@
       "src": "/videos/lockin/4.mp4",
       "title": "軟鎖硬鎖硬核"
     }
+  ],
+  "sushispeak": [
+    {
+      "src": "/videos/sushispeak/1.mp4",
+      "title": "店員問你直接開口"
+    },
+    {
+      "src": "/videos/sushispeak/2.mp4",
+      "title": "句型一步步藏起來"
+    },
+    {
+      "src": "/videos/sushispeak/3.mp4",
+      "title": "收集壽司與句庫複習"
+    }
   ]
 }

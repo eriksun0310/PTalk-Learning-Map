@@ -70,7 +70,7 @@ const INITIALS: Record<string, string> = {
 };
 
 /** 還沒有正式圖示的 App：用單字縮寫的色塊代替（有了 public/icons/<id>.png 就從這裡拿掉） */
-export const NO_ICON = new Set<string>(["sushispeak"]);
+export const NO_ICON = new Set<string>([]);
 
 export function initialOf(app: AppData): string {
   return INITIALS[app.id] ?? app.name.slice(0, 1);

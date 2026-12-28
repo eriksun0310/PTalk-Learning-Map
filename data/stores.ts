@@ -62,10 +62,9 @@ export const stores: Record<string, StoreInfo> = {
     released: true,
   },
   sushispeak: {
-    // 尚未上架；通過審核後把 released 改 true
     iosId: "6831479919",
     androidPackage: "com.ptalk.sushispeak",
-    released: false,
+    released: true, // App Store、Google Play 2026-12 已上架
   },
 };
 

@@ -65,7 +65,7 @@
 - [ ] Vercel 防火牆／Bot Protection 是否擋 OAI-SearchBot、PerplexityBot、ClaudeBot、Bingbot（部署後用 curl -A 測）
 - [ ] Core Web Vitals 實測（LCP／INP／CLS）
 - [ ] 目前被 Google／Bing 索引的頁數
-- [ ] `sushitower` iOS App Store ID、`sushispeak` 上架時程與圖示
+- [ ] `sushitower` iOS App Store ID
 - [ ] 是否有可公開引用的真實評價／商店評分（須註明來源與日期）
 
 ## 驗收總表

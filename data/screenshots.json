@@ -192,5 +192,27 @@
       "src": "/screenshots/lockin/4.jpg",
       "title": "本週拿回時間"
     }
+  ],
+  "sushispeak": [
+    {
+      "src": "/screenshots/sushispeak/1.jpg",
+      "title": "看情境直接開口回答"
+    },
+    {
+      "src": "/screenshots/sushispeak/2.jpg",
+      "title": "同一句還有其他說法"
+    },
+    {
+      "src": "/screenshots/sushispeak/3.jpg",
+      "title": "每課先學今天的句型"
+    },
+    {
+      "src": "/screenshots/sushispeak/4.jpg",
+      "title": "整句藏起來也說得出"
+    },
+    {
+      "src": "/screenshots/sushispeak/5.jpg",
+      "title": "句庫自動安排複習"
+    }
   ]
 }

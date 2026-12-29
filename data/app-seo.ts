@@ -117,9 +117,9 @@ export const appSeo: Record<string, AppSeo> = {
     ],
   },
   lockin: {
-    title: "鎖 App 專注讀書：iPhone 戒手機工具｜Lock In",
+    title: "鎖 App 專注讀書：手機戒癮工具｜Lock In",
     answer:
-      "Lock In 是 iPhone 上的鎖 App 工具，選好想戒的 App 和時間就立刻鎖住，打開時會被擋下並顯示你寫給自己的話。適合準備考試、想少滑手機的人，目前只有 iPhone 版，免費下載。",
+      "Lock In 是鎖 App 工具，選好想戒的 App 和時間就立刻鎖住，打開時會被擋下並顯示你寫給自己的話。適合準備考試、想少滑手機的人，iPhone 與 Android 都能免費下載。",
     storeName: "Lock In - 專注 App鎖",
     faq: [
       { q: "免費版可以鎖幾個 App？", a: "同時可以鎖 1 個 App。升級後不限數量，並可使用硬鎖。" },

@@ -57,9 +57,8 @@ export const stores: Record<string, StoreInfo> = {
   },
   lockin: {
     iosId: "6789834810",
-    // 只有 iPhone 版，Android 尚未推出
-    androidPackage: "",
-    released: true,
+    androidPackage: "com.ptalk.lock",
+    released: true, // Google Play 2026-12 上架
   },
   sushispeak: {
     iosId: "6831479919",

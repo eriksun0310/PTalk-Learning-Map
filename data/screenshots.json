@@ -178,19 +178,23 @@
   "lockin": [
     {
       "src": "/screenshots/lockin/1.jpg",
-      "title": "承諾進行中"
+      "title": "魚缸首頁"
     },
     {
       "src": "/screenshots/lockin/2.jpg",
-      "title": "打開就被攔下"
+      "title": "放一顆蛋"
     },
     {
       "src": "/screenshots/lockin/3.jpg",
-      "title": "冷靜期"
+      "title": "打開就先看到蛋"
     },
     {
       "src": "/screenshots/lockin/4.jpg",
-      "title": "本週拿回時間"
+      "title": "守滿孵出壽司魚"
+    },
+    {
+      "src": "/screenshots/lockin/5.jpg",
+      "title": "壽司魚圖鑑"
     }
   ],
   "sushispeak": [
